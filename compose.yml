@@ -108,6 +108,10 @@ services:
       # Make paths match the *arr containers to avoid path-mapping pain
       - ${DATA_DIR}:/data
       - ${APPDATA}/plex:/config
+    devices:
+      # Host GPU for hardware transcoding. Also needs Plex Pass and
+      # Plex > Settings > Transcoder > "Use hardware acceleration when available".
+      - /dev/dri:/dev/dri
     labels:
       - rack.enable=true
     restart: unless-stopped
